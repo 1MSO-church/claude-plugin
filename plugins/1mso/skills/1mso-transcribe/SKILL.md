@@ -25,12 +25,16 @@ Ask for everything missing in one message.
 
 1. Call `transcription_submit`. Give the user the job ID it returns.
 2. For a direct upload only: upload the bytes to the returned URL, then call `transcription_complete_upload` with the job ID.
-3. Check `transcription_get_status` a few times, a little while apart. Long recordings take a while. If it isn't finished after a few checks, stop checking, give the user the job ID, and tell them to ask again later ("check transcription <job ID>").
+3. Poll `transcription_get_status` with the job ID. The status sets the pace:
+   - **Wait time.** Each status result includes `pollAfterSeconds`. Wait that many seconds before the next check, not more and not less. Use a sleep or wait tool if you have one. Don't make up your own interval.
+   - **Progress.** After each check, tell the user the job's state and its `progress` value in one short line, for example "Processing: 45%". If a result has no progress value, give just the state.
+   - **Stop polling** when the state is `succeeded`, `failed` or `cancelled`.
+   - **Long jobs.** If you can't wait (no sleep or wait tool), or the job is still running after about 10 checks, stop. Give the user the job ID and the last progress value, and tell them to ask again later (`check transcription <job ID>`). When they do, pick up polling the same way.
 4. If the user asks to cancel, call `transcription_cancel` with the job ID.
 
 ## 3. Deliver the result
 
-When the status is complete, call `transcription_get_result`.
+When the state is `succeeded`, call `transcription_get_result`.
 
 - Show which parts came back: the transcript, and the manuscript with its change set if one was produced.
 - If the job failed, say so with the reason the status gives.
