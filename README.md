@@ -7,7 +7,7 @@ A Claude plugin marketplace for One Missoula Church. It holds one plugin, [`1mso
 **Claude Code**
 
 ```
-/plugin marketplace add <github-org>/<this-repo>
+/plugin marketplace add 1MSO-church/claude-plugin
 /plugin install 1mso@1mso
 ```
 
