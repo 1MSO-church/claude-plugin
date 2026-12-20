@@ -1,0 +1,39 @@
+---
+name: 1mso-transcribe
+description: Transcribe a message's audio or video with the 1MSO.Church connector's transcription tools, returning the transcript and an optional lightly edited manuscript. Use for /1mso-transcribe or when the user shares a recording link to transcribe.
+argument-hint: "<recording link>"
+---
+
+# /1mso-transcribe: transcribe a recording
+
+Transcribe audio or video with the transcription tools on the 1MSO.Church connector. These tools are only for people authorized to use them. If a tool reports that the user isn't authorized, say so and stop. If the tools aren't available, tell the user the 1MSO.Church connector needs to be enabled, and stop.
+
+A **transcript** is the speech recognition result. A **manuscript** is an optional lightly edited version. Always keep the two separate and clearly labeled. Never present a manuscript as the transcript.
+
+## 1. Gather what the job needs
+
+- **Source.** A public HTTPS link to the audio or video is the normal source (`sourceType: url`, with `sourceUrl`). A direct upload (`sourceType: upload`) only works if you can send the file's bytes to the upload URL the tool returns. In Word you usually can't, so ask for a link instead.
+- **mediaName:** the file name, or a short name for the recording.
+- **mediaType:** one of the types the tool accepts (for example `audio/mpeg`, `audio/x-m4a`, `audio/wav`, `video/mp4`, `video/quicktime`). Infer it from the file extension. Ask if it isn't clear.
+- **byteSize:** the file size in bytes (the tool requires it, up to 1 GB). If you don't know it, ask the user.
+- **Options.** Use the defaults unless the user asks otherwise: `editingMode: light`, `outputFormat: text`, `timestampMode: none`, `diarization: true`. Timestamps (`segment`) only work with `editingMode: verbatim`.
+- **idempotencyKey:** make a unique key from the date and a short name, for example `1mso-2026-12-07-pain-wk4`. Reuse the same key if you have to retry the same submission, so it isn't submitted twice.
+
+Ask for everything missing in one message.
+
+## 2. Submit and follow the job
+
+1. Call `transcription_submit`. Give the user the job ID it returns.
+2. For a direct upload only: upload the bytes to the returned URL, then call `transcription_complete_upload` with the job ID.
+3. Check `transcription_get_status` a few times, a little while apart. Long recordings take a while. If it isn't finished after a few checks, stop checking, give the user the job ID, and tell them to ask again later ("check transcription <job ID>").
+4. If the user asks to cancel, call `transcription_cancel` with the job ID.
+
+## 3. Deliver the result
+
+When the status is complete, call `transcription_get_result`.
+
+- Show which parts came back: the transcript, and the manuscript with its change set if one was produced.
+- If the job failed, say so with the reason the status gives.
+- **In Word:** insert the text only when the user asks, at the cursor, ideally in a new or empty document. Put a heading line above it, "Transcript" or "Manuscript", so the two are never confused.
+- **Outside Word:** show the result in the reply, or save it to a file the user names, with the same "Transcript" or "Manuscript" heading.
+- Offer to proofread the inserted text with `/1mso-proof`, choosing document type `transcript` or `manuscript` to match.

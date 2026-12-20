@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-20",
+  "tools": [
+    "esv_passage",
+    "proof",
+    "publishing_get_current",
+    "publishing_get_history",
+    "publishing_get_message",
+    "publishing_get_series",
+    "publishing_list_messages",
+    "publishing_list_series",
+    "publishing_put_message",
+    "publishing_put_series",
+    "publishing_set_current",
+    "status_get_agent",
+    "status_get_history",
+    "status_get_summary",
+    "status_list_agents",
+    "transcription_cancel",
+    "transcription_complete_upload",
+    "transcription_get_result",
+    "transcription_get_status",
+    "transcription_submit",
+    "wiki_search"
+  ]
+}

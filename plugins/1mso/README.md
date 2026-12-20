@@ -1,0 +1,31 @@
+# 1MSO
+
+Tools for One Missoula Church (1MSO) in Claude: Claude for Word, Claude chat and Claude Code. Everything runs through the 1MSO.Church connector.
+
+## Commands
+
+| Command | What it does | Role needed |
+|---------|--------------|-------------|
+| **/1mso-esv** `<reference>` | Looks up a passage in the ESV with `esv_passage` and shows it, or inserts it into Word formatted to the Style Guide. Never quotes Scripture from memory. | Wiki.Read |
+| **/1mso-wiki** `<question>` | Searches ONEGuide (wiki.1mso.church) with `wiki_search` and answers from the results, with page links. | Wiki.Read |
+| **/1mso-proof** | Proofreads the document or selection against the 1MSO Style Guide. Ed does the checking through `proof`. In Word, each edit lands as a tracked change with a reason comment. Elsewhere, edits come back as a table. | Wiki.Read |
+| **/1mso-transcribe** `<link>` | Transcribes a recording, keeping the transcript and the optional manuscript separate and labeled. | Transcription.Admin |
+| **/1mso-series** | Shows the current teaching series and message and flags an out-of-date pointer. Authorized users can update records and the pointer, after confirming. | Publishing.Read (writes: ReadWrite or Admin) |
+| **/1mso-status** | Sunday production health and monitoring agents. | Status.Read |
+| **/1mso-sunday-prep** `[date]` | One brief for a Sunday: message, order of service and team (from Planning Center, if connected), Scripture and production status. | Publishing.Read, plus Planning Center (optional) |
+
+`1mso-routing` isn't a command. It runs on its own so that questions like "What does John 11:35 say?" or "How does 1MSO handle X?" go to the connector instead of being answered from memory.
+
+## Connector
+
+**1MSO.Church** (`https://mcp.1mso.church/`, Streamable HTTP). Sign-in is through the church's Microsoft Entra account (OAuth). The tools a person sees depend on their assigned roles. See [references/roles-and-access.md](references/roles-and-access.md) and [CONNECTORS.md](CONNECTORS.md).
+
+## Requirements
+
+- **Claude Code:** install the plugin, then run `/mcp` and sign in to `1mso-church`.
+- **Claude for Word or chat:** enable the 1MSO.Church connector in Settings. Users of Claude for Word sign in with their Claude account. Connectors aren't available when the add-in connects through Bedrock, Vertex AI, Foundry or an LLM gateway.
+- **Word:** Word on the web, Word for Windows (Microsoft 365, version 2205 or later) or Word for Mac (16.61 or later).
+
+## Reviewing proofread changes
+
+In Word's Review tab, **Next** moves to each change with its reason beside it, then **Accept** or **Reject**.

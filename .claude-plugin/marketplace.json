@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "1mso",
+  "description": "One Missoula Church (1MSO) plugins for Claude, built on the 1MSO.Church MCP server.",
+  "owner": {
+    "name": "One Missoula Church"
+  },
+  "plugins": [
+    {
+      "name": "1mso",
+      "displayName": "1MSO",
+      "source": "./plugins/1mso",
+      "description": "Work with 1MSO systems from Claude: ESV passages, ONEGuide search, Style Guide proofreading, sermon transcription, the current teaching series and message, Sunday production status, and Sunday prep.",
+      "category": "productivity",
+      "homepage": "https://wiki.1mso.church/"
+    }
+  ]
+}
