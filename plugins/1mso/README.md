@@ -20,10 +20,20 @@ Tools for One Missoula Church (1MSO) in Claude: Claude for Word, Claude chat and
 
 **1MSO.Church** (`https://mcp.1mso.church/`, Streamable HTTP). Sign-in is through the church's Microsoft Entra account (OAuth). The tools a person sees depend on their assigned roles. See [references/roles-and-access.md](references/roles-and-access.md) and [CONNECTORS.md](CONNECTORS.md).
 
+## Install
+
+**Claude (web, desktop, Cowork, Word, Duet):** on the **Plugins** page, select **Add › Add marketplace**, paste `https://github.com/1MSO-church/claude-plugin` and install **1MSO**. On a Team or Enterprise plan, an Owner can sync the repository for everyone instead. See the [repository README](../../README.md#install).
+
+**Claude Code:**
+
+```
+/plugin install 1mso --marketplace 1MSO-church/claude-plugin
+```
+
 ## Requirements
 
-- **Claude Code:** install the plugin, then run `/mcp` and sign in to `1mso-church`.
-- **Claude for Word or chat:** enable the 1MSO.Church connector in Settings. Users of Claude for Word sign in with their Claude account. Connectors aren't available when the add-in connects through Bedrock, Vertex AI, Foundry or an LLM gateway.
+- **Claude Code:** after installing, run `/mcp`, select `plugin:1mso:1mso-church` and sign in with your 1MSO Microsoft account.
+- **Claude for Word, chat and Cowork:** open the plugin on the **Plugins** page, connect **1mso-church** on its **Connectors** tab and sign in with your 1MSO Microsoft account. Users of Claude for Word sign in to the add-in with their Claude account. Connectors aren't available when the add-in connects through Bedrock, Vertex AI, Foundry or an LLM gateway.
 - **Word:** Word on the web, Word for Windows (Microsoft 365, version 2205 or later) or Word for Mac (16.61 or later).
 
 ## Reviewing proofread changes

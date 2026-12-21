@@ -14,7 +14,7 @@ Skills in this plugin name 1MSO.Church tools directly (`esv_passage`, `wiki_sear
 
 ## 1MSO.Church
 
-The primary connector, listed in `.mcp.json`. It must be connected and signed in for the plugin to work. Sign-in is through the church's Microsoft Entra account (OAuth with PKCE). In Claude Code, run `/mcp` and sign in to `1mso-church`. In Claude on the web or desktop, enable the connector in Settings.
+The primary connector, listed in `.mcp.json`. It must be connected and signed in for the plugin to work. Sign-in is through the church's Microsoft Entra account (OAuth with PKCE). In Claude Code, run `/mcp`, select `plugin:1mso:1mso-church` and sign in. In Claude on the web or desktop, in Cowork and in the Word add-in, open the 1MSO plugin on the **Plugins** page and connect **1mso-church** on its **Connectors** tab. On a Team or Enterprise plan, an Owner first adds the connector for the organization.
 
 What a user sees depends on their Entra app roles (see [references/roles-and-access.md](references/roles-and-access.md)). A missing tool usually means a missing role, not a broken connector.
 

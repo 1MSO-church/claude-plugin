@@ -1,6 +1,6 @@
 ---
 name: "1mso-proof"
-description: "Proofread a Word document or selection against the 1MSO Style Guide using the 1MSO.Church connector's proof tool, applying edits as tracked changes with a reason comment on each."
+description: "Proofread or copy-edit 1MSO writing against the 1MSO Style Guide using the 1MSO.Church connector's proof tool. In Word, applies edits to the document or selection as tracked changes with a reason comment on each; in chat, Cowork or Claude Code, returns the edits for pasted text or a file as a table. Use for /1mso-proof, \"proofread this\", \"copy-edit this\", \"check this against the style guide\", or any request to proof a manuscript, transcript, web, print or email copy."
 argument-hint: "[document type: manuscript, transcript, web, print, email, other]"
 ---
 
