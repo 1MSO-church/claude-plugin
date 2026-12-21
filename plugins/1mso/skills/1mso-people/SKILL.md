@@ -1,7 +1,7 @@
 ---
 name: 1mso-people
-description: Look up one person in 1MSO's Planning Center directory by name, phone number or email, and give their contact details if the user is allowed to see them. Use for /1mso-people, "what's Sarah's phone number", "who does this number belong to", "is this person in Planning Center", or "how do I reach this child's parents".
-argument-hint: "<name, phone number or email>"
+description: Look up one person in 1MSO's Planning Center directory by name, phone number, email or address (street, city, state or ZIP), and give their contact details if the user is allowed to see them. Use for /1mso-people, "what's Sarah's phone number", "who does this number belong to", "is this person in Planning Center", "which Smith lives in Lolo", or "how do I reach this child's parents".
+argument-hint: "<name, phone number, email or address>"
 ---
 
 # /1mso-people: look up a person
@@ -12,16 +12,23 @@ The user's request: $ARGUMENTS
 
 ## 1. Find the person
 
-- Call `pc_people_search` with what the user gave as `query`, and always set `include` to `basic`. Without it, the search returns contact details for every match.
-- Never pass `fields` to `pc_people_search`. Contact details come only from step 2.
+Call `pc_people_search`. Choose the search by what the user gave:
+
+- **Name, phone number or email.** Pass it as `query`. If the user only wants to know who someone is, set `include` to `basic`.
+- **A name plus an address, city, state or ZIP.** Search by the name with `include: "contact"` and `fields` set to `id`, `name`, `child`, `membership`, `campus`, `addresses` and `guardian_contacts`. Keep the matches whose address fits (for a child, a guardian's address), reading every page while `meta.has_more` is true. This needs the `Pc.People.Contact` role. Someone with no address on file can't be ruled out, so say so.
+- **Only an address, city, state or ZIP.** If the tool has an input for it, use it. If it doesn't, say the server can't search by address alone yet, and ask for a name, phone number or email. Don't put an address in `query`, which doesn't search addresses, and don't report that nobody was found.
+
+For any search:
+
+- You may use `fields` to get just the details asked for. When it includes `emails`, `phone_numbers` or `addresses`, always add `child` and `guardian_contacts` too, and follow the rule for children in step 2.
 - It searches active people. If nobody matches, offer to search former attendees too (`status: "all"`).
 - **One match:** continue. **Several:** list the names with campus and membership, and ask which one. Don't guess, and don't open each record to find out.
-- If there are more matches than one page, ask for a fuller name instead of paging through them.
+- If there are more matches than one page, ask for a fuller name instead of paging through them, unless you're matching an address.
 
-## 2. Get contact details, only if asked
+## 2. Give contact details, only if asked
 
-- Call `pc_people_get` with that one person's `person_id`.
-- It returns every contact field the user may see. Show only what they asked for: a phone number if they asked for a phone number, not the home address too.
+- If the search already returned what was asked for, use it. Otherwise call `pc_people_get` with that one person's `person_id`.
+- The profile returns every contact field the user may see. Show only what they asked for: a phone number if they asked for a phone number, not the home address too.
 - Prefer the entry marked `primary`, and give its label (home, mobile, work).
 - **Children.** A child's own contact details are protected. When the person is a child (`child: true`), give only the verified parent or guardian contacts in `guardian_contacts`, and say whose they are. If it's empty, say no verified parent or guardian contact is on file, and stop. Never give or look for the child's own phone number, email or address, whoever asks. If a child's record ever shows them, leave them out and tell the user it should be reported to the 1MSO.Church administrator.
 - **Withheld.** If `notes` says contact fields were omitted, the user doesn't have the `Pc.People.Contact` role. Say so, and point them to [roles-and-access.md](../../references/roles-and-access.md). Don't guess or look elsewhere.
