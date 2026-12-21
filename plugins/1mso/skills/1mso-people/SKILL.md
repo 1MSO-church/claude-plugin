@@ -13,6 +13,7 @@ The user's request: $ARGUMENTS
 ## 1. Find the person
 
 - Call `pc_people_search` with what the user gave as `query`, and always set `include` to `basic`. Without it, the search returns contact details for every match.
+- Never pass `fields` to `pc_people_search`. Contact details come only from step 2.
 - It searches active people. If nobody matches, offer to search former attendees too (`status: "all"`).
 - **One match:** continue. **Several:** list the names with campus and membership, and ask which one. Don't guess, and don't open each record to find out.
 - If there are more matches than one page, ask for a fuller name instead of paging through them.

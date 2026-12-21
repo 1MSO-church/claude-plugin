@@ -31,7 +31,8 @@ Only when the user asks for a change, and only if `publishing_put_series` or `pu
 3. **Write the whole record.** Send the complete record with only the requested fields changed, and the etag as `ifMatch`. Omit `ifMatch` only when creating a new record.
 4. If the write fails because the etag is stale, nothing changed. Read again, show the user any difference, and confirm again before retrying.
 5. A message's series must already exist, and its date must fall within the series' start and end dates. Extend the series first if needed, as a separate confirmed change.
-6. Report the saved record and its new revision.
+6. A new record's `key` starts with a letter or digit, then uses only letters, digits, hyphens and underscores, up to 64 characters. Follow the pattern of the existing keys.
+7. Report the saved record and its new revision.
 
 ## Changing the current pointer (Publishing.Admin)
 
@@ -40,4 +41,4 @@ Only when the user asks, and only if `publishing_set_current` is available:
 1. Call `publishing_get_current` and note its `etag`.
 2. Name the new series and message to the user, with the message's date, and ask them to confirm.
 3. Call `publishing_set_current` with the series key, the message key (it must belong to that series) and the etag as `ifMatch`.
-4. To see earlier pointers, use `publishing_get_history` with `entityType: "current"` and `key: "pointer"`.
+4. To see earlier pointers, use `publishing_get_history` with `entityType: "current"` and `key: "pointer"`. Results are oldest first. For each change, give `changedAt` and what differs between `previous` (empty for a new record) and `current`. `changedBy` holds account IDs, not names, so leave it out unless asked.

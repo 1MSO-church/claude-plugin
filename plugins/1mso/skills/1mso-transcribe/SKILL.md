@@ -37,6 +37,9 @@ Ask for everything missing in one message.
 When the state is `succeeded`, call `transcription_get_result`.
 
 - Show which parts came back: the transcript, and the manuscript with its change set if one was produced.
+- If `manuscriptError` is set, the light edit failed but the transcript is still good. Say so and give the transcript.
+- If the manuscript lists `unresolved` items, show them for the user to check.
+- If `output.status` is `unavailable`, the requested format couldn't be made. Say so and use `transcript.text`.
 - If the job failed, say so with the reason the status gives.
 - **In Word:** insert the text only when the user asks, at the cursor, ideally in a new or empty document. Put a heading line above it, "Transcript" or "Manuscript", so the two are never confused.
 - **Outside Word:** show the result in the reply, or save it to a file the user names, with the same "Transcript" or "Manuscript" heading.
