@@ -14,7 +14,7 @@ The 1MSO.Church server only lists the tools a signed-in user may use. The set co
 
 ## When a tool is missing
 
-1. If none of the 1MSO.Church tools are available, the connector isn't connected or signed in. In Claude Code, the user runs `/mcp` and signs in to `1mso-church`. Elsewhere, they enable the 1MSO.Church connector in Settings and start a new chat.
+1. If none of the 1MSO.Church tools are available, the connector isn't connected or signed in. In Claude Code, the user runs `/mcp`, selects `plugin:1mso:1mso-church` and signs in. Elsewhere, they open the 1MSO plugin on the **Plugins** page, connect **1mso-church** on its **Connectors** tab, and start a new chat.
 2. If some tools are there but the one needed isn't, the user's account doesn't have the role in the table. Say which role it is and that the POC coordinator assigns it. Don't attempt the task another way.
 3. After a role is assigned, the user reconnects the connector and starts a new chat before the new tools appear.
 

@@ -4,16 +4,43 @@ A Claude plugin marketplace for One Missoula Church. It holds one plugin, [`1mso
 
 ## Install
 
-**Claude Code**
+### Claude (web, desktop, Cowork, Word, Duet)
+
+Add the plugin to your Claude account once. It then works in chat, Cowork, the Claude for Word add-in and Duet, and it syncs into Claude Code when you're signed in there with the same account.
+
+1. Open the **Plugins** page (under **Explore** in the new look; **Customize** on some accounts).
+2. Select **Add › Add marketplace** and paste `https://github.com/1MSO-church/claude-plugin`.
+3. Install **1MSO** from that marketplace.
+4. Open the plugin, go to its **Connectors** tab, connect **1mso-church** and sign in with your 1MSO Microsoft account.
+
+**On a Team or Enterprise plan**, an Owner does this for everyone instead: **Organization settings › Library › Add › Sync from GitHub** with this repository, then sets the plugin to **Installed by default** (or **Required**) and adds the 1mso-church connector under **Library › Connectors**. Turn on **Sync automatically** so a push to `main` reaches members. Members then only connect and sign in (step 4).
+
+### Claude Code (terminal or VS Code)
+
+In one step (Claude Code 2.1.275 or later):
+
+```
+/plugin install 1mso --marketplace 1MSO-church/claude-plugin
+```
+
+Or in two steps:
 
 ```
 /plugin marketplace add 1MSO-church/claude-plugin
 /plugin install 1mso@1mso
 ```
 
-Then run `/mcp` and sign in to `1mso-church` with your 1MSO Microsoft account.
+In VS Code you can also type `/plugins`, add `1MSO-church/claude-plugin` on the **Marketplaces** tab, then install **1mso** on the **Plugins** tab.
 
-**Claude (web, desktop, Word)**: an organization owner uploads the plugin (the `plugins/1mso` folder) under the organization's plugins, and users enable the 1MSO.Church connector.
+Then run `/mcp`, select `plugin:1mso:1mso-church` and sign in with your 1MSO Microsoft account.
+
+**Updates.** Claude Code doesn't auto-update third-party marketplaces by default. Turn it on once under `/plugin › Marketplaces › 1mso`, or update by hand:
+
+```
+claude plugin update 1mso@1mso
+```
+
+If you already have the plugin synced from your Claude account, you don't need the Claude Code install as well. Claude Code loads one copy per plugin name.
 
 ## Layout
 
@@ -53,4 +80,4 @@ scripts/
 ## Related
 
 - MCP server source: the `mcp` folder of the 1mso-platform repo.
-- The older `1mso-proofread` plugin is replaced by `/1mso-proof` here. It calls the retired `proof_paragraphs` tool and should be removed.
+- The older standalone `1mso-proofread` skill is replaced by `/1mso-proof` here. It calls the retired `proof_paragraphs` tool. If you still have it, delete it from the **Plugins** page (filter by **Skills**, then **··· › Delete**).
