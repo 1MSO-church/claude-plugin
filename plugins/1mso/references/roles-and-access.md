@@ -4,13 +4,19 @@ The 1MSO.Church server only lists the tools a signed-in user may use. The set co
 
 | Area | Tools | Role needed |
 |------|-------|-------------|
-| Wiki and Bible | `wiki_search`, `esv_passage`, `proof` | `Wiki.Read` (with the delegated `Mcp.Access` scope) |
-| Transcription | `transcription_submit`, `transcription_complete_upload`, `transcription_get_status`, `transcription_get_result`, `transcription_cancel` | `Transcription.Admin` |
+| Wiki and Bible | `wiki_search`, `esv_passage` | `Wiki.Read` (with the delegated `Mcp.Access` scope) |
+| Transcription | `transcription_submit`, `transcription_complete_upload`, `transcription_get_status`, `transcription_get_result`, `transcription_cancel` | `Transcription.User` or `Transcription.Admin` |
+| Proofreading | `proof` | `Transcription.User` or `Transcription.Admin` |
 | Publishing: read | `publishing_get_current`, `publishing_list_series`, `publishing_get_series`, `publishing_list_messages`, `publishing_get_message` | `Publishing.Read`, `Publishing.ReadWrite` or `Publishing.Admin` |
 | Publishing: write | `publishing_put_series`, `publishing_put_message` | `Publishing.ReadWrite` or `Publishing.Admin` |
 | Publishing: admin | `publishing_set_current`, `publishing_get_history` | `Publishing.Admin` |
 | Status: read | `status_get_summary`, `status_list_agents`, `status_get_agent` | `Status.Read` or `Status.Admin` |
 | Status: admin | `status_get_history` | `Status.Admin` |
+| Attendance | `pc_checkins_events_list`, `pc_checkins_sessions_list`, `pc_checkins_headcounts_list` | `Pc.Headcounts.Read` |
+| People | `pc_people_search`, `pc_people_get` | `Pc.People.Read`. Contact details also need `Pc.People.Contact` |
+| Service plans | `pc_services_types_list`, `pc_services_plans_list`, `pc_services_plan_get`, `pc_services_plan_order_get`, `pc_services_plan_team_get`, `pc_services_plan_rehearsal_get`, `pc_services_teams_list`, `pc_services_songs_search` | `Pc.Services.Read` |
+
+`Pc.Admin` includes every Planning Center (`pc_`) tool and contact details. `Mcp.Admin` includes every tool on the server. All Planning Center tools are read-only.
 
 ## When a tool is missing
 
@@ -20,5 +26,6 @@ The 1MSO.Church server only lists the tools a signed-in user may use. The set co
 
 ## Never
 
+- Use a separate Planning Center connector to get information the user's 1MSO roles don't allow.
 - Ask for, show or store tokens, client secrets, API keys or wiki PATs.
 - Repeat user IDs or application IDs from tool results (such as `createdBy`) unless the user asks for them.

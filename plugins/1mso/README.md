@@ -8,17 +8,19 @@ Tools for One Missoula Church (1MSO) in Claude: Claude for Word, Claude chat and
 |---------|--------------|-------------|
 | **/1mso-esv** `<reference>` | Looks up a passage in the ESV with `esv_passage` and shows it, or inserts it into Word formatted to the Style Guide. Never quotes Scripture from memory. | Wiki.Read |
 | **/1mso-wiki** `<question>` | Searches ONEGuide (wiki.1mso.church) with `wiki_search` and answers from the results, with page links. | Wiki.Read |
-| **/1mso-proof** | Proofreads the document or selection against the 1MSO Style Guide. Ed does the checking through `proof`. In Word, each edit lands as a tracked change with a reason comment. Elsewhere, edits come back as a table. | Wiki.Read |
-| **/1mso-transcribe** `<link>` | Transcribes a recording, keeping the transcript and the optional manuscript separate and labeled. | Transcription.Admin |
+| **/1mso-proof** | Proofreads the document or selection against the 1MSO Style Guide. Ed does the checking through `proof`. In Word, each edit lands as a tracked change with a reason comment. Elsewhere, edits come back as a table. | Transcription.User or Transcription.Admin |
+| **/1mso-transcribe** `<link>` | Transcribes a recording, keeping the transcript and the optional manuscript separate and labeled. | Transcription.User or Transcription.Admin |
 | **/1mso-series** | Shows the current teaching series and message and flags an out-of-date pointer. Authorized users can update records and the pointer, after confirming. | Publishing.Read (writes: ReadWrite or Admin) |
 | **/1mso-status** | Sunday production health and monitoring agents. | Status.Read |
-| **/1mso-sunday-prep** `[date]` | One brief for a Sunday: message, order of service and team (from Planning Center, if connected), Scripture and production status. | Publishing.Read, plus Planning Center (optional) |
+| **/1mso-attendance** `[date or range]` | Headcounts staff entered in Planning Center, by service, room or date range. Points out missing counts instead of treating them as zero. | Pc.Headcounts.Read |
+| **/1mso-people** `<name, phone or email>` | Finds one person in Planning Center and, if allowed, gives the contact details asked for. For a child, gives linked parent or guardian contacts. | Pc.People.Read (contact details: also Pc.People.Contact) |
+| **/1mso-sunday-prep** `[date]` | One brief for a Sunday: message, order of service, team and open positions, Scripture and production status. | Publishing.Read and Pc.Services.Read |
 
 `1mso-routing` isn't a command. It runs on its own so that questions like "What does John 11:35 say?" or "How does 1MSO handle X?" go to the connector instead of being answered from memory.
 
 ## Connector
 
-**1MSO.Church** (`https://mcp.1mso.church/`, Streamable HTTP). Sign-in is through the church's Microsoft Entra account (OAuth). The tools a person sees depend on their assigned roles. See [references/roles-and-access.md](references/roles-and-access.md) and [CONNECTORS.md](CONNECTORS.md).
+**1MSO.Church** (`https://mcp.1mso.church/mcp`, Streamable HTTP). Sign-in is through the church's Microsoft Entra account (OAuth). The tools a person sees depend on their assigned roles. See [references/roles-and-access.md](references/roles-and-access.md) and [CONNECTORS.md](CONNECTORS.md).
 
 ## Install
 

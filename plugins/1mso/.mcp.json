@@ -2,7 +2,7 @@
   "mcpServers": {
     "1mso-church": {
       "type": "http",
-      "url": "https://mcp.1mso.church/"
+      "url": "https://mcp.1mso.church/mcp"
     }
   }
 }

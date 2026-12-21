@@ -28,7 +28,15 @@ if (args[0] === '--update') {
   if (!args[1]) { console.error('Usage: --update <path to 1mso-platform/mcp/src>'); process.exit(2); }
   const names = new Set();
   for (const file of walk(args[1], (n) => n.endsWith('.mjs'))) {
-    for (const m of readFileSync(file, 'utf8').matchAll(/registerTool\(\s*['"]([a-z0-9_]+)['"]/g)) names.add(m[1]);
+    const source = readFileSync(file, 'utf8');
+    for (const m of source.matchAll(/registerTool\(\s*['"]([a-z0-9_]+)['"]/g)) names.add(m[1]);
+    // Some files list their tools in a table (`pc_people_get: { area: ..., title: ... }`)
+    // and register them in a loop, so the name isn't in the registerTool call.
+    if (/registerTool\(\s*[A-Za-z_$]/.test(source)) {
+      const listed = [...source.matchAll(/^\s*([a-z0-9]+(?:_[a-z0-9]+)+):\s*\{[^\n]*\btitle:/gm)].map((m) => m[1]);
+      if (!listed.length) { console.error(`${file}: registers tools in a loop, but no tool table was found.`); process.exit(1); }
+      for (const name of listed) names.add(name);
+    }
   }
   const tools = [...names].sort();
   writeFileSync(snapshotPath, JSON.stringify({ updated: new Date().toISOString().slice(0, 10), tools }, null, 2) + '\n');
