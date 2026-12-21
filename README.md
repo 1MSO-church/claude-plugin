@@ -74,7 +74,7 @@ scripts/
   The **Validate plugin** workflow runs the same check on every pull request. When the server's tools change, refresh the snapshot from the server repo and commit it:
 
   ```
-  node scripts/check-tool-names.mjs --update "<path to 1mso-platform>/mcp/src"
+  node scripts/check-tool-names.mjs --update "<path to the server repo>/src"
   ```
 
 - **Keep it public-safe.** This repository is public. Don't put real names, contact details or attendance numbers in skills or examples.
@@ -82,5 +82,5 @@ scripts/
 
 ## Related
 
-- MCP server source: the `mcp` folder of the 1mso-platform repo.
+- MCP server source: the private `1MSO-church/mcp` repository.
 - The older standalone `1mso-proofread` skill is replaced by `/1mso-proof` here. It calls the retired `proof_paragraphs` tool. If you still have it, delete it from the **Plugins** page (filter by **Skills**, then **··· › Delete**).

@@ -4,7 +4,7 @@
 //   node scripts/check-tool-names.mjs                 check against scripts/server-tools.json
 //   node scripts/check-tool-names.mjs --update <src>  refresh the snapshot from the server's src folder
 //
-// <src> is the MCP server's source folder (1mso-platform/mcp/src). The snapshot is
+// <src> is the MCP server's source folder (src in 1MSO-church/mcp). The snapshot is
 // committed so the check also runs in CI without the server repo.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -25,7 +25,7 @@ function walk(dir, test, out = []) {
 
 const args = process.argv.slice(2);
 if (args[0] === '--update') {
-  if (!args[1]) { console.error('Usage: --update <path to 1mso-platform/mcp/src>'); process.exit(2); }
+  if (!args[1]) { console.error('Usage: --update <path to the server repo>/src'); process.exit(2); }
   const names = new Set();
   for (const file of walk(args[1], (n) => n.endsWith('.mjs'))) {
     const source = readFileSync(file, 'utf8');

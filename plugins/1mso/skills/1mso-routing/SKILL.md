@@ -16,7 +16,7 @@ When the 1MSO.Church tools are available, answer these questions from them and n
 | Sunday production health | `status_get_summary` | Follow `/1mso-status`. |
 | Proofreading 1MSO copy | `proof` | Follow `/1mso-proof`. |
 | Attendance or headcounts | `pc_checkins_headcounts_list` | Follow `/1mso-attendance`. |
-| Who someone is, or how to reach them | `pc_people_search` with `include: "basic"` | Follow `/1mso-people`. |
+| Who someone is, or how to reach them | `pc_people_search` with `include: "basic"` and no `fields` | Follow `/1mso-people`. |
 | A service's plan, order, team, open positions or rehearsal | `pc_services_types_list`, then `pc_services_plans_list` | See "Service plans" below. For a full brief, follow `/1mso-sunday-prep`. |
 | Whether or when we've done a song | `pc_services_songs_search` | Give `last_played_on` and `next_scheduled_on`. An empty date can mean no record was found, so don't say "never". |
 | Transcribing a recording | `transcription_submit` | Follow `/1mso-transcribe`. |

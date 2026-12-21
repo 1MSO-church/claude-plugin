@@ -17,7 +17,7 @@ Call `status_get_summary`. It returns the latest report from each monitoring age
 ### What the response holds
 
 - **Top level:** `systems` (every checked system, across all agents), `agents` (each agent with its own `systems` list, which repeats the same entries), `interval_seconds` (how often agents report), `last_cycle` and `server_time`.
-- **Each system:** `name`, `group` (for example "Presentation Mac / Production" or "Presentation Mac / Livestream"), `type`, `status` (`up`, `down` or `pending`), `detail`, `checked_at`, `changed_at` (when the status last changed), `latency_ms`, `maintenance` and `maintenance_until`, plus the schedule fields below.
+- **Each system:** `name`, `group` (for example "Presentation Mac / Production" or "Presentation Mac / Livestream"), `type`, `status` (`up`, `down`, `maintenance` or `pending`), `detail`, `checked_at`, `changed_at` (when the status last changed), `latency_ms`, `maintenance` and `maintenance_until`, plus the schedule fields below.
 - **Schedule fields:** `required_now` is true when the system must be up at this moment. When it's false, `next_window_at` is when it's next needed, and `outside_window_status` says how much it matters until then (`standby`: not expected to run yet; `advisory`: worth knowing about, but not required).
 - **Each agent:** `name`, `timezone` (for example `America/Denver`), `observed_at`, `received_at` and `next_report_by`.
 
@@ -31,7 +31,7 @@ The response has no overall status, so work it out from these rules and say that
 2. **Problem now.** A system that is `down` and `required_now: true`, not in maintenance. Lead with these.
 3. **Needs attention before it's needed.** A system that is `down`, `required_now: false`, with a `next_window_at`. Say when it's needed. If that's within a few hours, it's urgent.
 4. **Pending.** `pending` with "Waiting for first check" usually means its window hasn't opened. Mention it only if its `next_window_at` has passed.
-5. **Maintenance.** `maintenance: true` isn't a failure. Mention it, with `maintenance_until`.
+5. **Maintenance.** `maintenance: true` or a `status` of `maintenance` isn't a failure. Mention it, with `maintenance_until`.
 6. **Healthy.** Everything else that's `up`.
 
 ### How to report it
@@ -59,7 +59,7 @@ Each agent has `name`, `roles`, `enabled`, `timezone`, `heartbeatSeconds` (how o
 
 ## 3. Administration history (Status.Admin)
 
-Only when asked, and only if `status_get_history` is available: call it with an `agentId` from `status_list_agents`. This is the agent's registration, credential rotation and enable or disable history, not uptime history. Say so if the user seems to be asking about uptime.
+Only when asked, and only if `status_get_history` is available: call it with an `agentId` from `status_list_agents`. This is the agent's registration, credential rotation and enable or disable history, not uptime history. Say so if the user seems to be asking about uptime. For each event, give `operation`, `changedAt` and what changed between `previous` and `current`.
 
 ## Escalation
 
