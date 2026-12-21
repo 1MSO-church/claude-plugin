@@ -36,5 +36,13 @@ The user's request: $ARGUMENTS
 - Use `time_label` for the service time, or the time in `starts_at_local` when `time_label` is empty.
 - Pass on anything in `notes`, such as history that is still loading or out of date.
 - Say once that these are counts staff entered, not check-ins.
-- For a trend over several weeks, add a line chart with a small table under it. Use one line per year or service time, up to five. Leave a gap where a count is missing, and label Easter and Christmas. For one or two Sundays, just give the numbers.
 - Leave out IDs unless the user asks.
+
+## 5. Charts
+
+- **When to chart:** draw a line chart for a trend over several weeks. For one or two Sundays, just give the numbers.
+- **Several lines:** use one line per service time, campus or year, up to about five. Beyond that, show the total and offer a breakdown.
+- **Missing counts:** leave a gap in the line and say so, because a missing headcount isn't zero.
+- **Year over year:** line up matching Sundays, and label Easter and Christmas so the spikes make sense.
+- **Always include the numbers:** add a small table under the chart. In Claude Code, which can't draw charts in the conversation, give the table and offer the chart as a file.
+- **Forecasts:** follow the chart rules in [forecast.md](references/forecast.md) as well.
