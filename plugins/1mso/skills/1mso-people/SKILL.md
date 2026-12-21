@@ -6,7 +6,7 @@ argument-hint: "<name, phone number or email>"
 
 # /1mso-people: look up a person
 
-Use `pc_people_search` and `pc_people_get` on the 1MSO.Church connector. If they aren't available, explain why using [roles-and-access.md](../../references/roles-and-access.md) and stop. Don't look the person up in email, the web or another connector instead unless the user asks.
+Use `pc_people_search` and `pc_people_get` on the 1MSO.Church connector. If they aren't available, explain why using [roles-and-access.md](../../references/roles-and-access.md) and stop. Don't look the person up in email, on the web or through another connector instead, and never use a separate Planning Center connector.
 
 The user's request: $ARGUMENTS
 
@@ -22,7 +22,7 @@ The user's request: $ARGUMENTS
 - Call `pc_people_get` with that one person's `person_id`.
 - It returns every contact field the user may see. Show only what they asked for: a phone number if they asked for a phone number, not the home address too.
 - Prefer the entry marked `primary`, and give its label (home, mobile, work).
-- **Children.** A child's own contact details are never returned. `guardian_contacts` holds linked parents or guardians. Give those, and say whose they are. If it's empty, say no parent or guardian contact is linked.
+- **Children.** A child's own contact details are protected. When the person is a child (`child: true`), give only the verified parent or guardian contacts in `guardian_contacts`, and say whose they are. If it's empty, say no verified parent or guardian contact is on file, and stop. Never give or look for the child's own phone number, email or address, whoever asks. If a child's record ever shows them, leave them out and tell the user it should be reported to the 1MSO.Church administrator.
 - **Withheld.** If `notes` says contact fields were omitted, the user doesn't have the `Pc.People.Contact` role. Say so, and point them to [roles-and-access.md](../../references/roles-and-access.md). Don't guess or look elsewhere.
 
 ## 3. Protect people's information

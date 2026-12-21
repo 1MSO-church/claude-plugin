@@ -32,7 +32,7 @@ In team results, status `C` is confirmed, `U` is unconfirmed and `D` is declined
 
 ## Rules
 
-- **Planning Center.** When both are connected, use these `pc_` tools and not a separate Planning Center connector. They follow the user's 1MSO roles, and their use is logged. Use the other connector only for something the `pc_` tools don't cover, such as Groups or Calendar. If a `pc_` tool is missing because of a role, don't use the other connector to get around it.
+- **Planning Center.** Use only the `pc_` tools on the 1MSO.Church connector. They follow the user's 1MSO roles, and their use is logged. Never use a separate Planning Center connector, even if one is connected and even if a `pc_` tool is missing, fails or doesn't cover the question. Say what isn't available instead.
 - **One at a time.** Make `pc_` calls one after another. Calls made together can fail with "Another Planning Center request is active". If that happens, wait a moment and retry once.
 
 - A general Bible question that isn't about the wording ("What's the theme of Romans?") can be answered normally. If you quote a verse in the answer, get its text from `esv_passage`.
