@@ -8,8 +8,8 @@ Skills in this plugin name 1MSO.Church tools directly (`esv_passage`, `wiki_sear
 
 | Category | Placeholder | Typical server | Used by |
 |----------|-------------|----------------|---------|
-| 1MSO platform | (named directly) | 1MSO.Church (`https://mcp.1mso.church/`) | every skill |
-| Church management | `~~church management` | Planning Center (Services, Calendar, People) | 1mso-sunday-prep |
+| 1MSO platform | (named directly) | 1MSO.Church (`https://mcp.1mso.church/mcp`) | every skill |
+| Church management | `~~church management` | Planning Center (Services, Calendar) | 1mso-sunday-prep (fallback) |
 | Office | `~~office` | Microsoft 365 (Outlook, Teams, SharePoint) | 1mso-sunday-prep (optional) |
 
 ## 1MSO.Church
@@ -20,7 +20,9 @@ What a user sees depends on their Entra app roles (see [references/roles-and-acc
 
 ## Church management (optional)
 
-`1mso-sunday-prep` uses `~~church management` to find this Sunday's service plan: its items (songs, Scripture, message), and who is scheduled. With Planning Center, that means the Services tools: service types, plans, plan items and plan people. If none is connected, the skill builds the brief from 1MSO.Church alone and says the service plan wasn't included.
+Attendance, people and service plans come from the 1MSO.Church connector's own Planning Center tools (names starting with `pc_`), so a separate connector isn't needed. The `pc_` tools follow each person's 1MSO roles, and their use is logged. When both are connected, skills use the `pc_` tools.
+
+`1mso-sunday-prep` uses `~~church management` for the service plan only when the `pc_` tools aren't on the server the user is connected to. It isn't a way around a missing role.
 
 ## Office (optional)
 

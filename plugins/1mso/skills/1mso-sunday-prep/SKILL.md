@@ -1,12 +1,12 @@
 ---
 name: 1mso-sunday-prep
-description: Build one prep brief for an upcoming 1MSO Sunday from the current teaching message, its Scripture (from the ESV), the Planning Center service plan if connected, and production status. Use for /1mso-sunday-prep, "prep me for Sunday", "what's happening this Sunday", or "Sunday brief".
+description: Build one prep brief for an upcoming 1MSO Sunday from the current teaching message, its Scripture (from the ESV), the Planning Center service plan, and production status. Use for /1mso-sunday-prep, "prep me for Sunday", "what's happening this Sunday", or "Sunday brief".
 argument-hint: "[date, defaults to the coming Sunday]"
 ---
 
 # /1mso-sunday-prep: Sunday brief
 
-Put together a short brief for one Sunday. 1MSO.Church is required; `~~church management` (for example Planning Center) is optional. See [CONNECTORS.md](../../CONNECTORS.md).
+Put together a short brief for one Sunday. 1MSO.Church is required. The service plan comes from its Planning Center tools, or from `~~church management` if those aren't available. See [CONNECTORS.md](../../CONNECTORS.md).
 
 The user's request: $ARGUMENTS
 
@@ -22,15 +22,17 @@ Use the date the user gave. Otherwise use the coming Sunday (today, if today is 
 
 If the publishing tools aren't available, say so (see [roles-and-access.md](../../references/roles-and-access.md)) and continue.
 
-## 3. The service plan (`~~church management`, optional)
+## 3. The service plan (1MSO.Church)
 
-If a church management connector is connected:
+Make these calls one at a time. Calls made together can fail with "Another Planning Center request is active"; if that happens, wait a moment and retry once.
 
-1. Find the service plan for that date (with Planning Center: list service types, then the plan dated that Sunday for each relevant type).
-2. Get its items in order (songs, Scripture readings, the message, other elements) and who is scheduled, grouped by team, with anyone who has declined or hasn't responded.
-3. Note open positions if the connector shows them.
+1. Call `pc_services_types_list`, and choose the service types that meet on that date.
+2. For each, call `pc_services_plans_list` with `when: "future"` (`"past"` for a date already held; if it isn't in one, try the other) and find the plan whose `dates` or `service_times` include the date. Don't use `date_from` or `date_to`: they can miss plans that exist.
+3. Call `pc_services_plan_order_get` for the items in order: songs with keys, Scripture readings, the message and other elements.
+4. Call `pc_services_plan_team_get` for who is serving, by team. Status `C` is confirmed, `U` is unconfirmed and `D` is declined. List anyone who has declined or hasn't responded, and the open positions. If the plan has several services and no times are given, say you can't tell which service an opening is for.
+5. If the user asks about rehearsal, call `pc_services_plan_rehearsal_get`.
 
-If none is connected, skip this section and say the service plan wasn't included.
+If the order of service is hidden, say so. If these tools aren't available because a church management connector is the only source connected, use `~~church management` for the same information. If the user is missing the `Pc.Services.Read` role, say so and don't use another connector to get around it. With no source, say the service plan wasn't included.
 
 ## 4. Scripture (1MSO.Church)
 

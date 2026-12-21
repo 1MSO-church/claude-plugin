@@ -1,6 +1,6 @@
 # 1MSO plugins for Claude
 
-A Claude plugin marketplace for One Missoula Church. It holds one plugin, [`1mso`](plugins/1mso), which connects Claude to the 1MSO.Church MCP server (`https://mcp.1mso.church/`) and adds skills and slash commands for how 1MSO staff and volunteers actually use it.
+A Claude plugin marketplace for One Missoula Church. It holds one plugin, [`1mso`](plugins/1mso), which connects Claude to the 1MSO.Church MCP server (`https://mcp.1mso.church/mcp`) and adds skills and slash commands for how 1MSO staff and volunteers actually use it.
 
 ## Install
 
@@ -40,6 +40,8 @@ Then run `/mcp`, select `plugin:1mso:1mso-church` and sign in with your 1MSO Mic
 claude plugin update 1mso@1mso
 ```
 
+**Moving to 0.4.0.** The connector address changed to `https://mcp.1mso.church/mcp`, so you may be asked to connect and sign in to **1mso-church** again. Start a new chat afterward to see new tools.
+
 If you already have the plugin synced from your Claude account, you don't need the Claude Code install as well. Claude Code loads one copy per plugin name.
 
 ## Layout
@@ -69,12 +71,13 @@ scripts/
   node scripts/check-tool-names.mjs
   ```
 
-  When the server's tools change, refresh the snapshot from the server repo and commit it:
+  The **Validate plugin** workflow runs the same check on every pull request. When the server's tools change, refresh the snapshot from the server repo and commit it:
 
   ```
   node scripts/check-tool-names.mjs --update "<path to 1mso-platform>/mcp/src"
   ```
 
+- **Keep it public-safe.** This repository is public. Don't put real names, contact details or attendance numbers in skills or examples.
 - **Version.** Bump `version` in `plugins/1mso/.claude-plugin/plugin.json` with each release so installed copies update.
 
 ## Related
