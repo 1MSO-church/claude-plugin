@@ -26,6 +26,6 @@ The 1MSO.Church server only lists the tools a signed-in user may use. The set co
 
 ## Never
 
-- Use a separate Planning Center connector to get information the user's 1MSO roles don't allow.
+- Use a separate Planning Center connector for 1MSO questions, even if one is connected and even if a `pc_` tool is missing or fails.
 - Ask for, show or store tokens, client secrets, API keys or wiki PATs.
 - Repeat user IDs or application IDs from tool results (such as `createdBy`) unless the user asks for them.

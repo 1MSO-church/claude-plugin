@@ -6,7 +6,7 @@ argument-hint: "[date, defaults to the coming Sunday]"
 
 # /1mso-sunday-prep: Sunday brief
 
-Put together a short brief for one Sunday. 1MSO.Church is required. The service plan comes from its Planning Center tools, or from `~~church management` if those aren't available. See [CONNECTORS.md](../../CONNECTORS.md).
+Put together a short brief for one Sunday. 1MSO.Church is required. The service plan comes from its Planning Center tools (`pc_`), never from a separate Planning Center connector. See [CONNECTORS.md](../../CONNECTORS.md).
 
 The user's request: $ARGUMENTS
 
@@ -32,7 +32,7 @@ Make these calls one at a time. Calls made together can fail with "Another Plann
 4. Call `pc_services_plan_team_get` for who is serving, by team. Status `C` is confirmed, `U` is unconfirmed and `D` is declined. List anyone who has declined or hasn't responded, and the open positions. If the plan has several services and no times are given, say you can't tell which service an opening is for.
 5. If the user asks about rehearsal, call `pc_services_plan_rehearsal_get`.
 
-If the order of service is hidden, say so. If these tools aren't available because a church management connector is the only source connected, use `~~church management` for the same information. If the user is missing the `Pc.Services.Read` role, say so and don't use another connector to get around it. With no source, say the service plan wasn't included.
+If the order of service is hidden, say so. If these tools aren't available, say the service plan wasn't included and explain why using [roles-and-access.md](../../references/roles-and-access.md). Don't get it from another connector.
 
 ## 4. Scripture (1MSO.Church)
 
