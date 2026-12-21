@@ -1,12 +1,12 @@
 ---
 name: 1mso-attendance
-description: Answer attendance questions from the headcounts 1MSO staff enter in Planning Center, by service, room, event or date range. Use for /1mso-attendance, "how many were here Sunday", "attendance last month", "how many kids were in PreK on Christmas Eve", or "compare this December to last December".
+description: Answer attendance questions from the headcounts 1MSO staff enter in Planning Center, by service, room, event or date range, and forecast Christmas and Easter attendance from past years. Use for /1mso-attendance, "how many were here Sunday", "attendance last month", "how many kids were in PreK on Christmas Eve", "compare this December to last December", "how many should we expect on Christmas Eve", or "Easter attendance forecast".
 argument-hint: "[date, range, service or room]"
 ---
 
 # /1mso-attendance: headcounts
 
-Use the headcount tools on the 1MSO.Church connector: `pc_checkins_headcounts_list` for the counts, and `pc_checkins_events_list` for event and room names. If they aren't available, explain why using [roles-and-access.md](../../references/roles-and-access.md) and stop. Never estimate attendance.
+Use the headcount tools on the 1MSO.Church connector: `pc_checkins_headcounts_list` for the counts, and `pc_checkins_events_list` for event and room names. If they aren't available, explain why using [roles-and-access.md](../../references/roles-and-access.md) and stop. Never estimate a past count. For a question about future attendance, follow [forecast.md](references/forecast.md) and label every number as projected.
 
 The user's request: $ARGUMENTS
 
@@ -37,3 +37,12 @@ The user's request: $ARGUMENTS
 - Pass on anything in `notes`, such as history that is still loading or out of date.
 - Say once that these are counts staff entered, not check-ins.
 - Leave out IDs unless the user asks.
+
+## 5. Charts
+
+- **When to chart:** draw a line chart for a trend over several weeks. For one or two Sundays, just give the numbers.
+- **Several lines:** use one line per service time, campus or year, up to about five. Beyond that, show the total and offer a breakdown.
+- **Missing counts:** leave a gap in the line and say so, because a missing headcount isn't zero.
+- **Year over year:** line up matching Sundays, and label Easter and Christmas so the spikes make sense.
+- **Always include the numbers:** add a small table under the chart. In Claude Code, which can't draw charts in the conversation, give the table and offer the chart as a file.
+- **Forecasts:** follow the chart rules in [forecast.md](references/forecast.md) as well.
