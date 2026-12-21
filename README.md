@@ -54,6 +54,7 @@ plugins/1mso/
   CONNECTORS.md                   required and optional connectors
   references/                     shared context the skills load when needed
   skills/<name>/SKILL.md          one folder per skill or slash command
+KNOWN-ISSUES.md                   defects waiting on the server
 scripts/
   check-tool-names.mjs            checks skills against the server's tool names
   server-tools.json               snapshot of the server's tools
@@ -77,6 +78,7 @@ scripts/
   node scripts/check-tool-names.mjs --update "<path to the server repo>/src"
   ```
 
+- **Check the known issues** after every server update. [KNOWN-ISSUES.md](KNOWN-ISSUES.md) lists what is waiting on the server and what to remove from the plugin once it's fixed.
 - **Keep it public-safe.** This repository is public. Don't put real names, contact details or attendance numbers in skills or examples.
 - **Version.** Bump `version` in `plugins/1mso/.claude-plugin/plugin.json` with each release so installed copies update.
 

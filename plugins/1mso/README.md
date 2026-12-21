@@ -13,7 +13,7 @@ Tools for One Missoula Church (1MSO) in Claude: Claude for Word, Claude chat and
 | **/1mso-series** | Shows the current teaching series and message and flags an out-of-date pointer. Authorized users can update records and the pointer, after confirming. | Publishing.Read (writes: ReadWrite or Admin) |
 | **/1mso-status** | Sunday production health and monitoring agents. | Status.Read |
 | **/1mso-attendance** `[date or range]` | Headcounts staff entered in Planning Center, by service, room or date range. Points out missing counts instead of treating them as zero. | Pc.Headcounts.Read |
-| **/1mso-people** `<name, phone or email>` | Finds one person in Planning Center and, if allowed, gives the contact details asked for. A child's own contact details are protected: only verified parent or guardian contacts are given. | Pc.People.Read (contact details: also Pc.People.Contact) |
+| **/1mso-people** `<name, phone, email or address>` | Finds a person in Planning Center by name, phone or email, narrowed by street, city, state or ZIP, and, if allowed, gives the contact details asked for. A child's own contact details are protected: only verified parent or guardian contacts are given. | Pc.People.Read (contact details: also Pc.People.Contact) |
 | **/1mso-sunday-prep** `[date]` | One brief for a Sunday: message, order of service, team and open positions, Scripture and production status. | Publishing.Read and Pc.Services.Read |
 
 `1mso-routing` isn't a command. It runs on its own so that questions like "What does John 11:35 say?" or "How does 1MSO handle X?" go to the connector instead of being answered from memory.
