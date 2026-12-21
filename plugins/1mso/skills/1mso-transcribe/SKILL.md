@@ -16,8 +16,9 @@ A **transcript** is the speech recognition result. A **manuscript** is an option
 - **mediaName:** the file name, or a short name for the recording.
 - **mediaType:** one of the types the tool accepts (for example `audio/mpeg`, `audio/x-m4a`, `audio/wav`, `video/mp4`, `video/quicktime`). Infer it from the file extension. Ask if it isn't clear.
 - **byteSize:** the file size in bytes (the tool requires it, up to 1 GB). If you don't know it, ask the user.
+- **Length:** up to 4 hours. Ask for longer recordings in parts.
 - **Options.** Use the defaults unless the user asks otherwise: `editingMode: light`, `outputFormat: text`, `timestampMode: none`, `diarization: true`. Timestamps (`segment`) only work with `editingMode: verbatim`.
-- **idempotencyKey:** make a unique key from the date and a short name, for example `1mso-2026-12-07-pain-wk4`. Reuse the same key if you have to retry the same submission, so it isn't submitted twice.
+- **idempotencyKey:** make a unique key from the date and a short name, for example `1mso-2026-12-07-pain-wk4`. Reuse the same key if you have to retry the same submission, so it isn't submitted twice. To run a recording again after its job failed or was cancelled, use a new key: the old key only returns the old job.
 
 Ask for everything missing in one message.
 
@@ -40,7 +41,7 @@ When the state is `succeeded`, call `transcription_get_result`.
 - If `manuscriptError` is set, the light edit failed but the transcript is still good. Say so and give the transcript.
 - If the manuscript lists `unresolved` items, show them for the user to check.
 - If `output.status` is `unavailable`, the requested format couldn't be made. Say so and use `transcript.text`.
-- If the job failed, say so with the reason the status gives.
+- If the job failed, say so with the reason the status gives, and offer to submit it again with a new `idempotencyKey`.
 - **In Word:** insert the text only when the user asks, at the cursor, ideally in a new or empty document. Put a heading line above it, "Transcript" or "Manuscript", so the two are never confused.
-- **Outside Word:** show the result in the reply, or save it to a file the user names, with the same "Transcript" or "Manuscript" heading.
+- **Outside Word:** show the result in the reply, or save it to a file the user names (offer a file for a long recording), with the same "Transcript" or "Manuscript" heading.
 - Offer to proofread the inserted text with `/1mso-proof`, choosing document type `transcript` or `manuscript` to match.

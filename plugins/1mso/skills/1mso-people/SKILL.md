@@ -15,12 +15,13 @@ The user's request: $ARGUMENTS
 Call `pc_people_search`. Choose the search by what the user gave:
 
 - **Name, phone number or email.** Pass it as `query`. If the user only wants to know who someone is, set `include` to `basic`.
-- **A name plus an address, city, state or ZIP.** Search by the name with `include: "contact"` and `fields` set to `id`, `name`, `child`, `membership`, `campus`, `addresses` and `guardian_contacts`. Keep the matches whose address fits (for a child, a guardian's address), reading every page while `meta.has_more` is true. This needs the `Pc.People.Contact` role. Someone with no address on file can't be ruled out, so say so.
-- **Only an address, city, state or ZIP.** If the tool has an input for it, use it. If it doesn't, say the server can't search by address alone yet, and ask for a name, phone number or email. Don't put an address in `query`, which doesn't search addresses, and don't report that nobody was found.
+- **A name plus an address, city, state or ZIP.** Search by the name with `include: "contact"` and `fields` set to `id`, `name`, `child`, `membership`, `campus` and `addresses`. Keep the matches whose address fits (for a child, a guardian's address), reading every page while `meta.has_more` is true. This needs the `Pc.People.Contact` role. Someone with no address on file can't be ruled out, so say so.
+- **Only an address, city, state or ZIP.** If the tool has an input for it, use it. If it doesn't, say searching by address alone isn't available (it's planned for a later release), and ask for a name, phone number or email. Don't put an address in `query`, which doesn't search addresses, and don't report that nobody was found.
 
 For any search:
 
-- You may use `fields` to get just the details asked for. When it includes `emails`, `phone_numbers` or `addresses`, always add `child` and `guardian_contacts` too, and follow the rule for children in step 2.
+- You may use `fields` to get just the details asked for. When it includes `emails`, `phone_numbers` or `addresses`, add `child` too. For a child, the server returns `guardian_contacts` instead; follow the rule for children in step 2.
+- Leave `per_page` out when asking for contact details. Each match takes extra lookups, and a larger page can come back with guardians missing.
 - It searches active people. If nobody matches, offer to search former attendees too (`status: "all"`).
 - **One match:** continue. **Several:** list the names with campus and membership, and ask which one. Don't guess, and don't open each record to find out.
 - If there are more matches than one page, ask for a fuller name instead of paging through them, unless you're matching an address.
