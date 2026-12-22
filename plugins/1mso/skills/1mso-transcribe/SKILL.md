@@ -24,14 +24,16 @@ Ask for everything missing in one message.
 
 ## 2. Submit and follow the job
 
-1. Call `transcription_submit`. Give the user the job ID it returns.
+1. Call `transcription_submit`. Give the user the job ID it returns, and set expectations in the same message: what was submitted (name and length, if known), and that a longer recording takes longer, so a sermon-length video can take several minutes. Users who see nothing for a while tend to resubmit, which starts a second job.
 2. For a direct upload only: upload the bytes to the returned URL, then call `transcription_complete_upload` with the job ID.
 3. Poll `transcription_get_status` with the job ID. The status sets the pace:
    - **Wait time.** Each status result includes `pollAfterSeconds`. Wait that many seconds before the next check, not more and not less. Use a sleep or wait tool if you have one. Don't make up your own interval.
-   - **Progress.** After each check, tell the user the job's state and its `progress` value in one short line, for example "Processing: 45%". If a result has no progress value, give just the state.
+   - **Progress.** After each check, tell the user the job's state and its `progress` value in one short line, for example "Processing: 45%". If a result has no progress value, give just the state. Never estimate a percentage the status didn't give. For a long job, add the elapsed time, for example "Processing: 45% (6 min)".
+   - **Stalled jobs.** If the state and progress haven't changed for about 10 minutes, say so plainly, and offer to keep waiting or to check back later. Don't resubmit or cancel on your own.
    - **Stop polling** when the state is `succeeded`, `failed` or `cancelled`.
    - **Long jobs.** If you can't wait (no sleep or wait tool), or the job is still running after about 10 checks, stop. Give the user the job ID and the last progress value, and tell them to ask again later (`check transcription <job ID>`). When they do, pick up polling the same way.
-4. If the user asks to cancel, call `transcription_cancel` with the job ID.
+   - **No one watching.** In a scheduled or background run, skip the line-by-line updates. Send one message when the job finishes or fails, with the job ID.
+4. Cancel only when the user asks. Confirm first, then call `transcription_cancel` with the job ID.
 
 ## 3. Deliver the result
 
