@@ -1,6 +1,6 @@
 {
   "name": "1mso",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "1MSO tools for Claude, through the 1MSO.Church connector: /1mso-esv (ESV passages), /1mso-wiki (search ONEGuide), /1mso-proof (proofread against the 1MSO Style Guide with tracked changes), /1mso-transcribe (transcribe recordings), /1mso-series (current teaching series and message), /1mso-status (Sunday production status), /1mso-attendance (headcounts, and Christmas and Easter forecasts), /1mso-people (look up a person) and /1mso-sunday-prep (one brief for this Sunday). Scripture always comes from the ESV tool, never from memory.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
