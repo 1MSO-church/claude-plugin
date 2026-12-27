@@ -15,6 +15,7 @@ Tools for One Missoula Church (1MSO) in Claude: Claude for Word, Claude chat and
 | **/1mso-attendance** `[date or range]` | Headcounts staff entered in Planning Center, by service, room or date range. Points out missing counts instead of treating them as zero. Also forecasts Christmas and Easter attendance, with a year-over-year chart. | Pc.Headcounts.Read |
 | **/1mso-people** `<name, phone, email or address>` | Finds a person in Planning Center by name, phone or email, narrowed by street, city, state or ZIP, and, if allowed, gives the contact details asked for. A child's own contact details are protected: only verified parent or guardian contacts are given. | Pc.People.Read (contact details: also Pc.People.Contact) |
 | **/1mso-sunday-prep** `[date]` | One brief for a Sunday: message, order of service, team and open positions, Scripture and production status. | Publishing.Read and Pc.Services.Read |
+| **/1mso-help** `[command]` | Lists the commands with a short description, parameters and defaults. | None |
 
 `1mso-routing` isn't a command. It runs on its own so that questions like "What does John 11:35 say?" or "How does 1MSO handle X?" go to the connector instead of being answered from memory.
 

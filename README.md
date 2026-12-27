@@ -66,6 +66,7 @@ scripts/
 - **Name 1MSO.Church tools exactly.** Use `~~category` placeholders for anything else (see `CONNECTORS.md`).
 - **Every skill handles a missing tool.** Tools depend on Entra roles, so say which role is missing instead of failing or working around it.
 - **Confirm before writing.** Anything that changes a record, the current pointer, a document or sends a message needs the user's yes first.
+- **Keep `/1mso-help` current.** Its table is written by hand, so update `skills/1mso-help/SKILL.md` when you add a command or change its parameters or defaults.
 - **Check tool names** after changing skills or the server:
 
   ```
