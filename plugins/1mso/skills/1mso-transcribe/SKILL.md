@@ -1,7 +1,7 @@
 ---
 name: 1mso-transcribe
 description: Transcribe a message's audio or video with the 1MSO.Church connector's transcription tools, returning the transcript and an optional lightly edited manuscript. Use for /1mso-transcribe or when the user shares a recording link to transcribe.
-argument-hint: "<recording link>"
+argument-hint: "<video or audio file>"
 ---
 
 # /1mso-transcribe: transcribe a recording
